@@ -1,6 +1,19 @@
-# Calibre-Web Automated
+# Calibre-Web-NextGen
 
-[Calibre-Web Automated](https://github.com/crocodilestick/calibre-web-automated) (CWA) is an all-in-one eBook library manager. It combines the clean Calibre-Web interface with the full Calibre CLI backend, automated watch-folder ingestion, on-the-fly `kepubify` conversion, and native over-the-air **Kobo Sync**.
+[Calibre-Web-NextGen](https://github.com/new-usemame/Calibre-Web-NextGen) (CWNG) is an all-in-one eBook library manager and a drop-in, community-maintained continuation of [Calibre-Web Automated](https://github.com/crocodilestick/Calibre-Web-Automated) (CWA). It combines the clean Calibre-Web interface with the full Calibre CLI backend, automated watch-folder ingestion, on-the-fly `kepubify` conversion, and native over-the-air **Kobo Sync**. It is used here because it ships Kobo sync fixes for recent firmware (4.45+) faster than upstream CWA.
+
+## Switching from CWA
+
+NextGen reuses CWA's volumes and runs one-way database migrations on startup (it renames the Kobo annotation table), so take a backup first:
+
+```bash
+docker compose down
+docker image inspect crocodilestick/calibre-web-automated:latest --format '{{index .RepoDigests 0}}'  # note it for a rollback
+tar czf "$HOME/calibre-pre-nextgen.tar.gz" -C "$HOME/calibre" config library
+docker compose pull && docker compose up -d
+```
+
+To roll back, restore that tarball and pin the old CWA image by the noted digest; anything changed after the switch is lost.
 
 ## Service
 
@@ -122,6 +135,8 @@ Click **Save**.
 5. Save the file and safely eject/unmount your Kobo.
 6. Connect the Kobo to Wi-Fi and tap the **Sync** icon. Your Calibre-Web library and shelves will synchronize wirelessly.
 
+> **Firmware 4.45+** (Clara BW/Colour, Libra Colour and newer) needs the OIDC discovery and device-pairing routes that upstream Calibre-Web lacks; NextGen implements them. If sync fails, check the container logs for 404s on `/oauth/` or `/v1/user/add-device`. If the Kobo is behind Cloudflare and is an older model, allow TLS 1.2.
+>
 > **Note on recent firmware updates:** If a firmware update resets or ignores the `api_endpoint` in `Kobo eReader.conf`, set the custom `api_endpoint` right after a factory reset / fresh update *before* completing account sign-in on the device so the initial registration handshake binds to Calibre-Web. Alternatively, use **KOReader (OPDS)** or the **Built-in Web Browser** below.
 
 ---
@@ -159,7 +174,7 @@ Stock Kobo firmware includes an experimental web browser:
 There are two ways to add books:
 
 1. **Web UI:** Click the **Upload** button in the top navigation bar.
-2. **Automated Watch Folder:** Drop eBook files (`.epub`, `.mobi`, `.azw3`, `.pdf`, etc.) into `${HOME}/calibre/ingest`. CWA automatically detects, converts, organizes, and moves them into the library, then removes them from `ingest/`.
+2. **Automated Watch Folder:** Drop eBook files (`.epub`, `.mobi`, `.azw3`, `.pdf`, etc.) into `${HOME}/calibre/ingest`. NextGen automatically detects, converts, organizes, and moves them into the library, then removes them from `ingest/`.
 
 ---
 

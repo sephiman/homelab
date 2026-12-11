@@ -1,6 +1,6 @@
 services:
   calibre-web:
-    image: crocodilestick/calibre-web-automated:latest
+    image: ghcr.io/new-usemame/calibre-web-nextgen:latest
     container_name: calibre-web
     environment:
       - PUID=1000
