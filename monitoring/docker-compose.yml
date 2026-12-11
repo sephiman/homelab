@@ -1,6 +1,6 @@
 services:
   dockhand:
-    image: fnsys/dockhand:v1.0.55
+    image: fnsys/dockhand:v1.0.61
     container_name: dockhand
     ports:
       # Grafana already owns host port 3000.
@@ -21,7 +21,7 @@ services:
       - my-network
 
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.16.0
     container_name: prometheus
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
@@ -40,7 +40,7 @@ services:
       - my-network
 
   alertmanager:
-    image: prom/alertmanager:v0.34.1
+    image: prom/alertmanager:v0.35.1
     container_name: alertmanager
     command:
       - "--config.file=/etc/alertmanager/alertmanager.yml"
@@ -58,7 +58,8 @@ services:
       - my-network
 
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.5.0
+    # Upstream only publishes HAProxy-line tags since v0.6.0; 3.4 is rebuilt weekly with Alpine fixes.
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     environment:
       - CONTAINERS=1
@@ -77,7 +78,7 @@ services:
       - my-network
 
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     container_name: loki
     command: ["-config.file=/etc/loki/loki-config.yml"]
     volumes:
@@ -91,7 +92,7 @@ services:
       - my-network
 
   alloy:
-    image: grafana/alloy:v1.21.2
+    image: grafana/alloy:v1.22.1
     container_name: alloy
     command:
       - "run"
@@ -112,7 +113,7 @@ services:
       - my-network
 
   grafana:
-    image: grafana/grafana:13.2.4
+    image: grafana/grafana:13.4.0
     container_name: grafana
     environment:
       - GF_SECURITY_ADMIN_USER=${GF_ADMIN_USER:-admin}
@@ -138,7 +139,7 @@ services:
       - my-network
 
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     container_name: node-exporter
     command:
       - "--path.procfs=/host/proc"
@@ -163,7 +164,7 @@ services:
       - my-network
 
   cadvisor:
-    image: ghcr.io/google/cadvisor:v0.60.6
+    image: ghcr.io/google/cadvisor:v0.61.1
     container_name: cadvisor
     privileged: true
     command:

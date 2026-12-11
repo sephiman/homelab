@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 
 # pg_dumpall must match the Postgres server major version (18).
 RUN apk add --no-cache \

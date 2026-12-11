@@ -105,7 +105,7 @@ Postgres 18 cannot open a 17 data directory, and the 18 image mounts its volume 
 4. Re-add the rule that lets other containers connect. `pg_upgrade` does not carry `pg_hba.conf` over, and without it every app fails with `no pg_hba.conf entry for host`:
 
    ```bash
-   docker run --rm -v postgres_pgdata18:/var/lib/postgresql alpine:3.24 \
+   docker run --rm -v postgres_pgdata18:/var/lib/postgresql alpine:3.25 \
      sh -c 'echo "host all all all scram-sha-256" >> /var/lib/postgresql/18/docker/pg_hba.conf'
    ```
 
@@ -114,7 +114,7 @@ Postgres 18 cannot open a 17 data directory, and the 18 image mounts its volume 
    ```bash
    docker exec postgresdb vacuumdb -U <user> --all --analyze-in-stages --missing-stats-only
    docker exec postgresdb vacuumdb -U <user> --all --analyze-only
-   docker run --rm -v postgres_pgdata18:/n:ro alpine:3.24 cat /n/update_extensions.sql \
+   docker run --rm -v postgres_pgdata18:/n:ro alpine:3.25 cat /n/update_extensions.sql \
      | docker exec -i postgresdb psql -U <user> -d postgres
    ```
 

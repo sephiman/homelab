@@ -133,6 +133,7 @@ cp .env.example .env
 - `SURFSHARK_WIREGUARD_PRIVATE_KEY`, `SURFSHARK_WIREGUARD_ADDRESSES` — from Surfshark → *VPN → Manual setup → WireGuard* → "I don't have a key pair" → generate. The address is the `Address` line of any downloaded WireGuard config (IPv4 only); it's the same for every server.
 - `VPN_SERVER_COUNTRIES` — Surfshark countries to connect through (default `Netherlands`).
 - `SONARR_API_KEY`, `RADARR_API_KEY`, `PROWLARR_API_KEY` — you pick them (`openssl rand -hex 16` each). Passed to the apps as `<APP>__AUTH__APIKEY`, which overrides the key in their `config.xml`, so Recyclarr and Exportarr work from the first start. Use these same values wherever an API key is asked for below.
+- `RECYCLARR_API_KEY` — key for the Recyclarr server (`openssl rand -hex 32`). Since v9 the container runs a server that syncs daily at midnight on its own; it won't start without this key, or if any config file has an error (`docker logs recyclarr`).
 
 The linuxserver images also take `PUID`/`PGID` (`1000`, must be the same on every app that touches `/data`, or imports fail with permission errors) and `TZ` (`Europe/Amsterdam`). Recyclarr and Maintainerr use `user: 1000:1000` instead.
 
