@@ -6,7 +6,7 @@
 # base_url is pinned too: managed keys merge per leaf, so a base_url left in ~hermes/.hermes/config.yaml
 # by an earlier provider would otherwise be used with this one (requests went to OpenRouter's URL).
 model:
-  default: gemini-4-hydrogen
+  default: gemini-helium
   provider: custom:gemini
   base_url: https://generativelanguage.googleapis.com/v1beta/openai
 

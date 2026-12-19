@@ -11,7 +11,7 @@ from agent_context.llm import ChatModel, LlmConfig, LlmError, load_llm_config
 CONFIG = """\
 timezone: Europe/Madrid
 model:
-  default: gemini-4-hydrogen
+  default: gemini-helium
   provider: custom:gemini
   base_url: https://generativelanguage.googleapis.com/v1beta/openai
 
@@ -35,7 +35,7 @@ def managed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def test_load_llm_config_reads_the_managed_model(managed: Path) -> None:
     assert load_llm_config(managed) == LlmConfig(
         base_url="https://generativelanguage.googleapis.com/v1beta/openai",
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         api_key="gemini-key",
     )
 

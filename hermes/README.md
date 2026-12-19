@@ -489,7 +489,7 @@ as much as its price.
 
 | Provider (`model.provider`) | Model id | Cost | Catch |
 |---|---|---|---|
-| Google Gemini, OpenAI-compatible (`custom:gemini`) | `gemini-4-hydrogen` *(default)*; any id from `https://generativelanguage.googleapis.com/v1beta/openai/models` | Free tier, or paid per token on a billed project | Free-tier content **is used to improve Google's products**; low quotas, and an agent turn makes several calls |
+| Google Gemini, OpenAI-compatible (`custom:gemini`) | `gemini-helium` *(default)*; any id from `https://generativelanguage.googleapis.com/v1beta/openai/models` | Free tier, or paid per token on a billed project | Free-tier content **is used to improve Google's products**; low quotas, and an agent turn makes several calls |
 | OpenRouter (`openrouter`) | `nvidia/nemotron-3-ultra-550b-a55b:free` *(fallback)*; other `:free` models with tool support, e.g. `minimax/minimax-m3.1-flash:free` | Free | 50 requests/day (20/min) until you buy 10 credits once, then 1,000/day. Free providers may log or train on prompts — check the model page and OpenRouter's privacy settings |
 
 This setup runs Gemini on a **billed** Google project: on paid services Google doesn't use
