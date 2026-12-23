@@ -29,6 +29,7 @@ class LlmConfig:
     base_url: str
     model: str
     api_key: str
+    reasoning_effort: str | None = None
 
 
 class ChatModel:
@@ -37,16 +38,17 @@ class ChatModel:
         self._timeout = timeout_seconds
 
     def complete(self, system: str, user: str) -> str:
-        body = json.dumps(
-            {
-                "model": self._config.model,
-                "temperature": 0,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-            }
-        ).encode()
+        payload: dict[str, object] = {
+            "model": self._config.model,
+            "temperature": 0,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+        }
+        if self._config.reasoning_effort:
+            payload["reasoning_effort"] = self._config.reasoning_effort
+        body = json.dumps(payload).encode()
         request = urllib.request.Request(
             f"{self._config.base_url.rstrip('/')}/chat/completions",
             data=body,
@@ -86,7 +88,10 @@ def _content_of(raw: bytes) -> str:
 def load_llm_config(
     config_path: Path = MANAGED_CONFIG, environ: Mapping[str, str] = os.environ
 ) -> LlmConfig | None:
-    """Hermes' own model (its managed config) + key from Hermes' .env; None when not runnable."""
+    """Hermes' own model and reasoning effort (its managed config) + key from Hermes' .env.
+
+    None when not runnable.
+    """
     text = read_managed_config(config_path)
     if text is None:
         return None
@@ -98,4 +103,9 @@ def load_llm_config(
     api_key = read_env_file(hermes_home(environ) / ".env").get(key_var)
     if not api_key:
         return None
-    return LlmConfig(base_url=base_url, model=model_id, api_key=api_key)
+    return LlmConfig(
+        base_url=base_url,
+        model=model_id,
+        api_key=api_key,
+        reasoning_effort=section_values(text, "agent").get("reasoning_effort") or None,
+    )

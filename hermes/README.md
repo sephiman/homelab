@@ -535,7 +535,8 @@ skills) run on the main model. A task whose provider or key doesn't resolve fall
 OpenRouter and logs a warning in `~hermes/.hermes/logs/errors.log`.
 
 To spend fewer tokens, `config.yaml` sets `agent.reasoning_effort: low` (thinking is billed as output)
-and `compression.threshold_tokens: 100000` (long chats are summarized from that size on). Raise them
+and `compression.threshold_tokens: 100000` (long chats are summarized from that size on). `price-hunt`
+and `page-watch` send the same reasoning effort. Raise them
 if the bot diagnoses worse or forgets details of a long chat; `/usage` shows what a chat has spent.
 
 ### Fallback model

@@ -40,6 +40,15 @@ def test_load_llm_config_reads_the_managed_model(managed: Path) -> None:
     )
 
 
+def test_load_llm_config_reads_the_reasoning_effort(managed: Path) -> None:
+    managed.write_text(CONFIG + "\nagent:\n  reasoning_effort: low\n")
+
+    config = load_llm_config(managed)
+
+    assert config is not None
+    assert config.reasoning_effort == "low"
+
+
 def test_load_llm_config_without_the_provider_key(managed: Path) -> None:
     (managed.parent / "home" / ".env").write_text("OTHER_VAR=x\n")
 
@@ -111,7 +120,16 @@ def test_chat_model_sends_the_prompt_and_returns_the_reply(completions: tuple[Fa
         {"role": "system", "content": "system text"},
         {"role": "user", "content": "user text"},
     ]
+    assert "reasoning_effort" not in fake.bodies[0]
     assert fake.headers[0]["authorization"] == "Bearer secret"
+
+
+def test_chat_model_sends_the_reasoning_effort(completions: tuple[FakeCompletions, str]) -> None:
+    fake, url = completions
+
+    ChatModel(LlmConfig(url, "m", "k", reasoning_effort="low")).complete("s", "u")
+
+    assert fake.bodies[0]["reasoning_effort"] == "low"
 
 
 def test_chat_model_rejects_a_reply_without_content(completions: tuple[FakeCompletions, str]) -> None:

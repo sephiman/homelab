@@ -13,6 +13,7 @@ model:
 timezone: Europe/Madrid
 
 # Thinking is billed as output, the most expensive tokens. Hermes' default is medium.
+# price-hunt and page-watch send the same level.
 agent:
   reasoning_effort: low
 
