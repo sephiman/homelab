@@ -534,6 +534,10 @@ Background tasks (context compression, session titles, the curator that writes m
 skills) run on the main model. A task whose provider or key doesn't resolve falls back to
 OpenRouter and logs a warning in `~hermes/.hermes/logs/errors.log`.
 
+To spend fewer tokens, `config.yaml` sets `agent.reasoning_effort: low` (thinking is billed as output)
+and `compression.threshold_tokens: 100000` (long chats are summarized from that size on). Raise them
+if the bot diagnoses worse or forgets details of a long chat; `/usage` shows what a chat has spent.
+
 ### Fallback model
 
 When the primary fails (rate limit, outage), Hermes tries the entries of `fallback_providers` in

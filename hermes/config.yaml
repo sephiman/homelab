@@ -12,6 +12,15 @@ model:
 
 timezone: Europe/Madrid
 
+# Thinking is billed as output, the most expensive tokens. Hermes' default is medium.
+agent:
+  reasoning_effort: low
+
+# Every call resends the whole chat, so summarize it at 100k tokens; the default waits for at least
+# half of the model's context window.
+compression:
+  threshold_tokens: 100000
+
 terminal:
   backend: local
   cwd: /home/hermes/workspace
