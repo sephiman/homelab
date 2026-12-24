@@ -346,8 +346,9 @@ if ! id "$HERMES_USER" &>/dev/null; then
   useradd --create-home --home-dir "$HERMES_HOME_DIR" --shell /bin/bash --user-group "$HERMES_USER"
 fi
 chmod 700 "$HERMES_HOME_DIR"
+user_groups="$(id -nG "$HERMES_USER")"
 for group in docker sudo adm systemd-journal lxd; do
-  if id -nG "$HERMES_USER" | tr ' ' '\n' | grep -qx "$group"; then
+  if grep -qx "$group" <<<"${user_groups// /$'\n'}"; then
     die "$HERMES_USER must not be in group '$group' (gpasswd -d $HERMES_USER $group)"
   fi
 done

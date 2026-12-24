@@ -1,6 +1,6 @@
 services:
   dockhand:
-    image: fnsys/dockhand:v1.0.61
+    image: fnsys/dockhand:v1.0.62
     container_name: dockhand
     ports:
       # Grafana already owns host port 3000.
@@ -21,7 +21,7 @@ services:
       - my-network
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     container_name: prometheus
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
@@ -92,7 +92,7 @@ services:
       - my-network
 
   alloy:
-    image: grafana/alloy:v1.22.1
+    image: grafana/alloy:v1.23.0
     container_name: alloy
     command:
       - "run"
@@ -113,7 +113,7 @@ services:
       - my-network
 
   grafana:
-    image: grafana/grafana:13.4.0
+    image: grafana/grafana:13.4.1
     container_name: grafana
     environment:
       - GF_SECURITY_ADMIN_USER=${GF_ADMIN_USER:-admin}
